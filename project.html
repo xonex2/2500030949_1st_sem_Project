@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Project Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="project.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <div class="title">Student Project Management</div>
+        <div class="subtitle">Team dashboard • Web development track</div>
+      </div>
+      <div class="timer">
+        <span class="small-label">Next deadline in:</span>
+        <span id="countdown">--d --h --m --s</span>
+      </div>
+    </header>
+
+    <!-- Left navigation bar -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="nav-section">Navigation</div>
+      <div class="nav-item" data-section="login" id="nav-login">
+        <span class="nav-icon" style="width:14px;height:14px;background:#fff;"></span>
+        <span>🔐 Login Page</span>
+      </div>
+      <div class="nav-item" data-section="projects" id="nav-projects">
+        <span class="nav-icon" style="width:14px;height:14px;background:#4caf50;"></span>
+        <span>📊 Active Projects</span>
+      </div>
+      <div class="nav-item" data-section="teams" id="nav-teams">
+        <span class="nav-icon" style="width:14px;height:14px;background:#ff9800;"></span>
+        <span>👥 Team Members</span>
+      </div>
+      <div class="nav-item" data-section="tasks" id="nav-tasks">
+        <span class="nav-icon" style="width:14px;height:14px;background:#f44336;"></span>
+        <span>✅ Team Tasks</span>
+      </div>
+      <div class="nav-item" data-section="global-pool" id="nav-global">
+        <span class="nav-icon" style="width:14px;height:14px;background:#9c27b0;"></span>
+        <span>🌍 Global Pool</span>
+      </div>
+      <div class="nav-item" data-section="ai-suggestions" id="nav-ai">
+        <span class="nav-icon" style="width:14px;height:14px;background:#00e676;"></span>
+        <span>🤖 AI Suggestions</span>
+      </div>
+      <div class="nav-item" data-section="logout" id="nav-logout">
+        <span class="nav-icon" style="width:14px;height:14px;background:#f44336;"></span>
+        <span>🚪 Logout</span>
+      </div>
+    </aside>
+
+    <!-- Right content area -->
+    <section class="column" id="content-area">
+      <!-- Active Projects -->
+      <div class="section-title" id="section-projects-title">
+        <div>Active projects <span id="project-count"></span></div>
+        <button class="btn-primary" onclick="addDummyProject()">+ Add project</button>
+      </div>
+      <div class="project-list" id="project-list"></div>
+
+      <!-- Team Tasks -->
+      <div class="section-title" id="section-tasks-title" style="display:none;">
+        <div>Team tasks <span id="task-count"></span></div>
+      </div>
+      <div class="task-list" id="task-list" style="display:none;"></div>
+
+      <!-- Team Members -->
+      <div class="section-title" id="section-team-title" style="display:none;">
+        <div>Team members</div>
+        <span class="badge">Batch 2025</span>
+      </div>
+      <div class="team-list" id="team-list" style="display:none;"></div>
+
+      <!-- Global Pool -->
+      <div class="section-title" id="section-global-title" style="display:none;">
+        <div>Global Pool of Helpers</div>
+      </div>
+      <div class="global-pool" id="global-pool" style="display:none;"></div>
+
+      <!-- AI Suggestions -->
+      <div class="section-title" id="section-ai-title" style="display:none;">
+        <div>AI Suggestions</div>
+      </div>
+      <div class="quote-box" id="ai-box" style="display:none;">
+        <div class="quote-text" id="ai-text"></div>
+        <div class="quote-author" id="ai-author"></div>
+        <button class="quote-refresh" onclick="refreshAISuggestion()">New suggestion</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Designed for: <strong>Student project monitoring & collaboration</strong></div>
+      <div>Prototype UI • All sections fully functional</div>
+    </footer>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+      <h2 class="modal-title">👤 User Login Portal</h2>
+      <div class="user-list" id="user-list">
+        <!-- Users populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="project.js"></script>
+</body>
+</html>
